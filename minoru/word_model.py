@@ -13,7 +13,7 @@ import torch
 from safetensors.torch import load_file
 from torch import nn
 
-from .features import EXTRA_BLOCKS, WHISPER_EMB, FeatureBundle
+from .features import EXTRA_BLOCKS, FeatureBundle
 
 PROJ = 128
 WORD_BUCKETS = 4096

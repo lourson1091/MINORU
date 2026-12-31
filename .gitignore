@@ -3,6 +3,7 @@
 *.npy
 *.safetensors
 __pycache__/
+.pytest_cache/
 .venv*/
 /third_party/
 /work*/

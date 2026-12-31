@@ -13,6 +13,14 @@ Gemini features are not produced, so the prediction uses the weights trained wit
 
 ## Setup
 
+Create each environment with Python 3.11 and install its package list. `main`, `nemo` and `heart` pin CUDA 12.8 builds of PyTorch (`+cu128`),
+which are not on PyPI, so these three need the PyTorch index:
+
+```bash
+python3.11 -m venv MAIN_VENV
+MAIN_VENV/bin/python -m pip install -r envs/main.txt --extra-index-url https://download.pytorch.org/whl/cu128
+```
+
 ```bash
 python scripts/download_models.py                                   # pretrained models
 python scripts/fetch_third_party.py --dest third_party --python MAIN_VENV/bin/python --venvs venvs.json
