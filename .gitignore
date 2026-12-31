@@ -1,0 +1,8 @@
+/weights/
+/features/
+*.npy
+*.safetensors
+__pycache__/
+.venv*/
+/third_party/
+/work*/
