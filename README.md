@@ -57,6 +57,7 @@ Extracting features again from audio does not give bit-identical values for ever
 ## Licenses
 
 * **Weights** are trained on the CLIP2 dataset, distributed under [CC BY-NC 4.0](https://zenodo.org/records/24970974): **non-commercial use only**.
+* **Word counts** in `extraction/resources/train_word_counts.json` are derived from the lyrics of the CLIP2 training data, so the same CC BY-NC 4.0 terms apply to this file.
 * **Pretrained models** are not redistributed here. Each has its own license (`models/pretrained.json`); MuQ and MERT are CC BY-NC 4.0.
 * **Code**: license to be decided.
 
