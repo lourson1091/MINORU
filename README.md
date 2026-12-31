@@ -10,6 +10,7 @@ MINORU predicts how intelligible sung lyrics are (0–100) for listeners with he
 | part | state |
 |---|---|
 | prediction from features (all components and weights) | available, checked against the submitted scores |
+| trained weights | available on [Hugging Face](https://huggingface.co/lourson1091/MINORU) |
 | pretrained-model list and download script | available |
 | feature extraction from raw audio (without Gemini) | available in [extraction/](extraction/README.md), checked on small sets of signals |
 
@@ -26,11 +27,13 @@ Scoring from stored features:
 
 ```bash
 pip install -r requirements.txt
+python scripts/download_weights.py                            # trained weights (about 3 GB) into weights/
 python scripts/download_models.py --prediction-only            # Whisper-small
 python -m minoru.predict --features FEATURE_DIR --weights weights --out scores.csv [--device cuda] [--components]
 ```
 
-The weights (about 3 GB) are not stored in this repository. Put them in `weights/` (download location: to be announced).
+The trained weights are not stored in this repository. `download_weights.py` gets them from [lourson1091/MINORU](https://huggingface.co/lourson1091/MINORU)
+on Hugging Face at a pinned revision and checks their SHA-256 (`models/weights.sha256`); `--check-only` repeats the check without downloading.
 The feature layout is described in [docs/feature_format.md](docs/feature_format.md).
 
 From audio and lyrics, see [extraction/README.md](extraction/README.md) (needs a GPU, six Python environments and about 119 GB of pretrained models).
@@ -56,24 +59,14 @@ Extracting features again from audio does not give bit-identical values for ever
 
 ## Licenses
 
-* **Weights** are trained on the CLIP2 dataset, distributed under [CC BY-NC 4.0](https://zenodo.org/records/24970974): **non-commercial use only**.
+* **Code**: [MIT](LICENSE), except the word counts below. A few lines of `extraction/speech/transcribe_mimo.py` follow the initialization code of
+  [MiMo-V2.5-ASR](https://github.com/XiaomiMiMo/MiMo-V2.5-ASR) (Apache-2.0).
+* **Weights**: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), **non-commercial use only**. They are trained on the [CLIP2 dataset](https://zenodo.org/records/24970974) (CC BY-NC 4.0);
+  the listener-response model is fine-tuned from Whisper-small (Apache-2.0).
 * **Word counts** in `extraction/resources/train_word_counts.json` are derived from the lyrics of the CLIP2 training data, so the same CC BY-NC 4.0 terms apply to this file.
 * **Pretrained models** are not redistributed here. Each has its own license (`models/pretrained.json`); MuQ and MERT are CC BY-NC 4.0.
-* **Code**: license to be decided.
+* **Third-party code** is downloaded by `scripts/fetch_third_party.py`, not included here; each component keeps its own license.
 
-## Citation (dataset and challenge)
+## Citation
 
-```bibtex
-@article{roa2027clip2,
-  author  = {Roa-Dabike, Gerardo and Cox, Trevor J. and Akeroyd, Michael A. and Bannister, Scott and Fazenda, Bruno and Firth, Jennifer and Graetzer, Simone and Greasley, Alinka and Vos, Rebecca R. and Whitmer, William M. and Barker, Jon P.},
-  title   = {{Descriptor: The Second Cadenza Lyric Intelligibility Prediction Dataset (CLIP2)}},
-  journal = {IEEE Data Descriptions},
-  year    = {2027}
-}
-@inproceedings{roa2026cadenza_overview,
-  author    = {Roa-Dabike, Gerardo and Barker, Jon P. and Cox, Trevor J. and Akeroyd, Michael A. and Bannister, Scott and Fazenda, Bruno and Firth, Jennifer and Graetzer, Simone and Greasley, Alinka and Vos, Rebecca R. and Whitmer, William M.},
-  booktitle = {2027 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
-  title     = {Overview of the Second {C}adenza Lyric Intelligibility Prediction Challenge ({CLIP2})},
-  year      = {2027}
-}
-```
+In preparation.
