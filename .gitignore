@@ -7,3 +7,27 @@ __pycache__/
 .venv*/
 /third_party/
 /work*/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Local configuration
+paths.json
+venvs.json
+
+# Local outputs
+scores.csv
+scores.csv.mode
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npz
