@@ -3,7 +3,7 @@
 Writes WORK/speech/transcripts/ (format: ``speech.common``):
   qwen3_asr/<source>.json for the four sources, 2 signals per batch. Ear fields: text, token_texts, token_logprobs,
       token_confidences, word_confidences, token_entropy_nats, token_entropy_normalized (lists, or null without tokens).
-  qwen3_asr_public/audio1.json: a second decode of audio1 through the public ``transcribe`` API (4 signals per batch;
+  qwen3_asr_public/audio1.json: a second decode of Audio1 through the public ``transcribe`` API (4 signals per batch;
       it additionally strips and removes repetitions). Ear fields: text.
 """
 from __future__ import annotations

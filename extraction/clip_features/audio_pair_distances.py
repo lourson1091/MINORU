@@ -1,8 +1,8 @@
 """What the accompaniment and the hearing-loss simulation change, in ASR statistics and in encoder space (env: main).
 
-mskdiff__<model>__*   ASR statistic of the audio2 vocal stem minus that of the audio2 mixture
-ssl_mask__<model>_*   distances between the clip means of the audio2 vocal stem and of the audio2 mixture
-ssl_hl__<model>_*     distances between the clip means of the audio2 mixture and of audio1
+mskdiff__<model>__*   ASR statistic of the Audio2 vocals minus that of the Audio2 mixture
+ssl_mask__<model>_*   distances between the clip means of the Audio2 vocals and of the Audio2 mixture
+ssl_hl__<model>_*     distances between the clip means of the Audio2 mixture and of Audio1
 
 Reads  WORK/inputs.json, WORK/clip_features/asr_record_scalars.npz, WORK/clip_features/encoder_means/<model>.npz
        WORK/speech/transcripts/{qwen3_asr,parakeet_tdt}/audio2.json

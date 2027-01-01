@@ -1,10 +1,10 @@
-"""Sentence-level features of the MiMo and MOSS-Audio transcripts (audio1 and the vocal stem of audio2).
+"""Sentence-level features of the MiMo and MOSS-Audio transcripts (Audio1 and the Audio2 vocals).
 
 Per model: scores against the lyrics and token statistics for each recording and ear; for MiMo also its agreement
 with Whisper-large-v3, Qwen3-ASR and Parakeet and between the two recordings.
 
 Reads WORK/speech/transcripts/{mimo_asr,moss_audio,whisper_large_v3,qwen3_asr,parakeet_tdt}/.
-In column names a1 = audio1, vo = vocal stem of audio2.
+In column names a1 = Audio1, vo = Audio2 vocals.
 """
 from __future__ import annotations
 
@@ -93,7 +93,7 @@ def _hits(reference: str, hypothesis: str) -> np.ndarray:
 
 
 def _cross_features(model: str, texts: dict, others: dict, reference: str, basic: dict) -> dict[str, float]:
-    """One model against the other recognisers, and its audio1 against its vocal stem."""
+    """One model against the other recognisers, and its Audio1 against its vocals."""
     n = max(len(normalize_text(reference).split()), 1)
     out = {}
     hits = {(source, ear): _hits(reference, texts[source][ear]) for source in SOURCES for ear in EARS}

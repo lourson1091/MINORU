@@ -44,3 +44,10 @@ STEPS: list[tuple[str, str]] = [
     ("clip_features.audio_predicted_quality", "main"),
     ("bundle", "main"),
 ]
+
+# Optional (extract.py --gemini on): runs right after the separation, whose vocals it needs, so that a problem with the API shows up early.
+GEMINI_STEP = ("gemini_embeddings", "main")
+
+
+def steps(gemini: bool) -> list[tuple[str, str]]:
+    return [STEPS[0], GEMINI_STEP, *STEPS[1:]] if gemini else STEPS

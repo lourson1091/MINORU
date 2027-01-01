@@ -1,8 +1,8 @@
 """Quality of one recording against a reference: STOI, eSTOI, PESQ, HASPI v2 and HASQI v2 (env: main, CPU).
 
 Every ear is compared with the same ear of the reference at 16 kHz after delay compensation (asr_acoustic.align).
-    r0 audio1 against audio2                     r1 audio1 against the audio2 vocal stem
-    r2 audio2 against the audio2 vocal stem      r3 the audio1 vocal stem against the audio2 vocal stem
+    r0 Audio1 against Audio2                 r1 Audio1 against the Audio2 vocals
+    r2 Audio2 against the Audio2 vocals      r3 the Audio1 vocals against the Audio2 vocals
     p1, p2: the pairs of r0 and r1, scored with HASPI / HASQI for a normal-hearing audiogram
 HASPI and HASQI (pyclarity) add unseeded random noise, so their values change slightly from run to run.
 
@@ -67,7 +67,7 @@ def reference_scores(aligned: dict[tuple[str, int], dict]) -> dict[str, float]:
 
 
 def stem_quality(work: Work, signal: Signal) -> dict[str, float]:
-    """Level and reconstruction error of the vocal stems, from the separation step."""
+    """Level and reconstruction error of the vocals, from the separation step."""
     out = {}
     for prefix, source in (("vocal_a1", "audio1"), ("vocal_a2", "audio2")):
         quality = json.loads((work.stem(source, signal.signal_id).parent / "quality.json").read_text(encoding="utf-8"))

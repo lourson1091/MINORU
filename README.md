@@ -1,72 +1,154 @@
 # MINORU
 
-**Multi-source Intelligibility Network with Optimized Regression and Unified Scoring for Lyric Intelligibility Prediction**
-Minoru Kishi, Shinnosuke Takamichi (Keio University). System of Team T043 for the 2nd Cadenza Lyric Intelligibility Prediction Challenge (CLIP2).
+**MINORU: Multi-source Intelligibility Network with Optimized Regression and Unified Scoring for Lyric Intelligibility Prediction**
+[[Weights]](https://huggingface.co/lourson1091/MINORU) [[CLIP2 Challenge]](https://cadenzachallenge.org/docs/clip2/intro)
 
-MINORU predicts how intelligible sung lyrics are (0–100) for listeners with hearing loss, from the hearing-loss simulated signal, the unprocessed signal, the lyrics and the hearing-loss severity.
+![Overview of MINORU](docs/overview.png)
 
-## Status
+---
 
-| part | state |
+MINORU predicts how intelligible the lyrics of a song are for listeners with hearing loss, as a score from 0 to 100.
+It is the system of Team T043 for the 2nd Cadenza Lyric Intelligibility Prediction Challenge (CLIP2).
+
+This repository contains the code for feature extraction and inference. Training code is not included.
+
+**Inputs**
+
+| input | content |
 |---|---|
-| prediction from features (all components and weights) | available, checked against the submitted scores |
-| trained weights | available on [Hugging Face](https://huggingface.co/lourson1091/MINORU) |
-| pretrained-model list and download script | available |
-| feature extraction from raw audio (without Gemini) | available in [extraction/](extraction/README.md), checked on small sets of signals |
+| Audio1 | the signal after hearing-loss simulation |
+| Audio2 | the unprocessed signal; the vocals are separated from it |
+| Lyrics | the correct words |
+| Severity | `No Loss`, `Mild` or `Moderate` |
 
-## Components
+Both audio signals must be stereo, sampled at 44.1 kHz and no longer than 30 seconds. The listener-response model uses only the first 12 seconds of Audio1.
+
+**How it works**
+
+1. **Word-level branch**: neural networks estimate the probability that each word is recognized, and Beta-Binomial Modeling turns these into a sentence score.
+2. **Clip-level branch**: LightGBM and Ridge predict the score from features of the whole clip.
+3. **Listener branch**: Whisper-small, fine-tuned on what listeners typed, imitates their responses.
+4. **Fusion**: the three branches are combined, with a correction for the difficulty of the words.
 
 ```
-base  = 0.70 * word-level networks (5 folds x 3 seeds, Beta-Binomial head) + 0.15 * LightGBM + 0.15 * Ridge
-final = 0.85 * (base + lexical difficulty correction) + 0.15 * listener-response model (fine-tuned Whisper-small)
+base  = 0.70 * word-level + 0.15 * LightGBM + 0.15 * Ridge
+score = 0.85 * (base + lexical difficulty correction) + 0.15 * listener-response model
 ```
+
+## Results
+
+Official scores of the submitted system:
+
+| set | RMSE ↓ | correlation ↑ |
+|---|---:|---:|
+| validation | 15.370 | 0.875 |
+| evaluation | 16.180 | 0.846 |
+
+---
+
+## Install
+
+Python 3.11 is required. Prediction runs on a CPU or a GPU.
+
+```bash
+git clone https://github.com/lourson1091/MINORU.git
+cd MINORU
+python3.11 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Pretrained weight files
+
+```bash
+python scripts/download_weights.py                    # MINORU weights (about 3 GB), saved in weights/
+python scripts/download_models.py --prediction-only   # Whisper-small (about 1 GB)
+```
+
+`download_weights.py` also checks the SHA-256 of every file.
+
+---
 
 ## Usage
 
-Scoring from stored features:
+MINORU works in two stages: **audio and lyrics → features → score**.
+
+### 1. Prepare the features
+
+Feature files are not distributed. Compute them from audio and lyrics by following [extraction/README.md](extraction/README.md).
+This stage is much heavier than prediction: it needs an NVIDIA GPU, six Python environments and about 160 GB of disk, plus about 8 MB per signal.
+
+If you already have features, arrange them as described in [docs/feature_format.md](docs/feature_format.md).
+
+### 2. Predict the scores
 
 ```bash
-pip install -r requirements.txt
-python scripts/download_weights.py                            # trained weights (about 3 GB) into weights/
-python scripts/download_models.py --prediction-only            # Whisper-small
-python -m minoru.predict --features FEATURE_DIR --weights weights --out scores.csv [--device cuda] [--components]
+python -m minoru.predict --features FEATURE_DIR --out scores.csv --device cuda
 ```
 
-The trained weights are not stored in this repository. `download_weights.py` gets them from [lourson1091/MINORU](https://huggingface.co/lourson1091/MINORU)
-on Hugging Face at a pinned revision and checks their SHA-256 (`models/weights.sha256`); `--check-only` repeats the check without downloading.
-The feature layout is described in [docs/feature_format.md](docs/feature_format.md).
+- `--features`: directory of the features (required)
+- `--out`: output CSV with the columns `signal_id` and `intelligibility_score` (required)
+- `--weights`: directory of the MINORU weights (default: `weights`)
+- `--device`: `cpu` or `cuda` (default: `cpu`)
+- `--gemini`: `on`, `off` or `auto` (default: `auto`), see [below](#with-and-without-gemini)
+- `--components`: also write the score of each component
 
-From audio and lyrics, see [extraction/README.md](extraction/README.md) (needs a GPU, six Python environments and about 119 GB of pretrained models).
+From Python:
 
-## With and without Gemini
+```python
+from minoru.predict import predict
 
-The submitted system uses `gemini-embedding-2`, a paid Google API. If the feature directory has no `gemini/` folder, a second set of weights trained without it is used
-(the prediction is then **not** the submitted system; the mode is printed and written to `<out>.mode`).
+result = predict("FEATURE_DIR", "weights", device="cuda")
+for signal_id, score in zip(result["signal_id"], result["intelligibility_score"]):
+    print(signal_id, score)
+```
 
-Official RMSE from the ablation study of the paper:
+### With and without Gemini
 
-| mode | validation | evaluation |
+The submitted system uses `gemini-embedding-2`, a paid Google API. A second set of weights, trained without it, needs no API.
+The scores are then not those of the submitted system, but the accuracy is close:
+
+| RMSE ↓ | validation | evaluation |
 |---|---:|---:|
 | with Gemini | 15.368 | 16.185 |
 | without Gemini | 15.448 | 16.196 |
 
-(The submitted system itself scored 15.370 / 16.180; the "with Gemini" ablation row refits one small head with the ablation procedure.)
+**Features**: Gemini features are computed only if you run the extraction with `--gemini on`. This needs an API key;
+see [extraction/README.md](extraction/README.md#gemini-features-optional).
 
-## Reproducibility
+**Prediction**: choose with `--gemini` (in Python, `predict(..., gemini="on")`):
 
-Starting from stored features, the package was run on the official validation (2,117) and evaluation (2,189) signals on CPU and compared with the stored values.
-Extracting features again from audio does not give bit-identical values for every feature (GPU numerics, and unseeded noise inside HASPI / HASQI). On 8 evaluation signals the final score differed from the score from the stored features by at most 0.06 points.
+| option | behavior |
+|---|---|
+| `--gemini on` | use the Gemini features; stops with an error if `gemini/` is missing |
+| `--gemini off` | do not use them, even if `gemini/` exists |
+| `--gemini auto` (default) | `on` if `gemini/` exists, `off` otherwise |
 
-## Licenses
+The matching weights are selected automatically, and the mode is printed and written to `<out>.mode`.
 
-* **Code**: [MIT](LICENSE), except the word counts below. A few lines of `extraction/speech/transcribe_mimo.py` follow the initialization code of
-  [MiMo-V2.5-ASR](https://github.com/XiaomiMiMo/MiMo-V2.5-ASR) (Apache-2.0).
-* **Weights**: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), **non-commercial use only**. They are trained on the [CLIP2 dataset](https://zenodo.org/records/24970974) (CC BY-NC 4.0);
-  the listener-response model is fine-tuned from Whisper-small (Apache-2.0).
-* **Word counts** in `extraction/resources/train_word_counts.json` are derived from the lyrics of the CLIP2 training data, so the same CC BY-NC 4.0 terms apply to this file.
-* **Pretrained models** are not redistributed here. Each has its own license (`models/pretrained.json`); MuQ and MERT are CC BY-NC 4.0.
-* **Third-party code** is downloaded by `scripts/fetch_third_party.py`, not included here; each component keeps its own license.
+The RMSE values above come from the ablation study, which refits one small part of the system, so "with Gemini" differs slightly from the submitted system above.
+
+---
+
+## License
+
+**The code is MIT, but the trained weights are for non-commercial use only.**
+
+| item | license |
+|---|---|
+| Code | [MIT](LICENSE), except the two items below |
+| One function in `extraction/speech/transcribe_mimo.py` | [Apache-2.0](licenses/MiMo-V2.5-ASR.txt), adapted from [MiMo-V2.5-ASR](https://github.com/XiaomiMiMo/MiMo-V2.5-ASR) (Copyright 2025 Xiaomi Corporation) |
+| `extraction/resources/train_word_counts.json` | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), derived from the CLIP2 training lyrics |
+| MINORU weights | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), trained on the CLIP2 dataset (CC BY-NC 4.0); the listener-response model is fine-tuned from Whisper-small (Apache-2.0) |
+
+Pretrained models and third-party code are downloaded separately and keep their own licenses (models: [models/pretrained.json](models/pretrained.json)).
+Some are restrictive: MuQ and MERT are CC BY-NC 4.0, the NISQA weights are CC BY-NC-SA 4.0, and WavLM is [CC BY-SA 3.0](https://github.com/microsoft/UniSpeech/blob/main/LICENSE).
 
 ## Citation
 
-In preparation.
+The paper is in preparation.
+
+## Contributors
+
+- Minoru Kishi (Keio University, Japan)
+- [Shinnosuke Takamichi](https://sites.google.com/site/shinnosuketakamichi/home) (Keio University, Japan)

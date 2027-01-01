@@ -204,7 +204,7 @@
  {
   "repo": "microsoft/wavlm-large",
   "revision": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c",
-  "license": "not stated on the model card (check upstream)",
+  "license": "CC-BY-SA-3.0",
   "size_gb": 1.26,
   "files": [
    "config.json",

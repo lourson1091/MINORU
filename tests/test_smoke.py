@@ -50,3 +50,28 @@ def test_partial_gemini_is_an_error(tmp_path):
             np.save(tmp_path / group / f"{n}.npy", np.zeros((1, 1)))
     with pytest.raises(features.FeatureError):
         features.load_bundle(tmp_path)
+
+
+def _bundle(root, gemini):
+    (root / "meta.json").write_text(json.dumps([{"signal_id": "a", "prompt": "x", "hearing_loss": "Mild", "audio1": "a.flac"}]))
+    groups = [("word", features.WORD_ARRAYS), ("heartcodec", features.HEARTCODEC_ARRAYS), ("clip", ["X"])]
+    for group, names in groups + ([("gemini", features.GEMINI_ARRAYS)] if gemini else []):
+        (root / group).mkdir()
+        for n in names:
+            np.save(root / group / f"{n}.npy", np.ones((1, 1)))
+    (root / "clip" / "columns.txt").write_text("c\n")
+    return root
+
+
+@pytest.mark.parametrize("mode, used", [("auto", True), ("on", True), ("off", False)])
+def test_gemini_switch_with_gemini_features(tmp_path, mode, used):
+    assert (features.load_bundle(_bundle(tmp_path, True), mode).gemini is not None) == used
+
+
+def test_gemini_switch_without_gemini_features(tmp_path):
+    root = _bundle(tmp_path, False)
+    assert features.load_bundle(root, "auto").gemini is None and features.load_bundle(root, "off").gemini is None
+    with pytest.raises(features.FeatureError):
+        features.load_bundle(root, "on")
+    with pytest.raises(ValueError):
+        features.load_bundle(root, "yes")

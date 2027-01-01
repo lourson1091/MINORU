@@ -1,4 +1,4 @@
-"""Lyrics scores of five Whisper sizes on Audio1 and the Audio2 vocal stem ("vocal"), per ear (216).
+"""Lyrics scores of five Whisper sizes on Audio1 and the Audio2 vocals ("vocal"), per ear (216).
 
 Reads   WORK/inputs.json, WORK/speech/transcripts/whisper_{tiny,base,small,medium,large_v3}/{audio1,audio2_vocals}.json
 Writes  WORK/clip_features/asr_model_sizes.npz

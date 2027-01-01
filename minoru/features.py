@@ -15,6 +15,7 @@ WORD_ARRAYS = (["local", "ctx", "word_hash", "flags_a1", "flags_v2"] + [f"emb_{n
 GEMINI_ARRAYS = ("a1", "v", "t", "avail", "sc", "sc_avail")
 HEARTCODEC_ARRAYS = ("audio1", "audio1_std", "vocal", "vocal_std", "avail", "sc", "sc_avail")
 SEVERITIES = ("No Loss", "Mild", "Moderate")
+GEMINI_MODES = ("auto", "on", "off")
 
 
 class FeatureError(ValueError):
@@ -27,7 +28,7 @@ class FeatureBundle:
     meta: list[dict]                          # one dict per signal: signal_id, prompt, hearing_loss, audio1
     word: dict[str, np.ndarray]
     heartcodec: dict[str, np.ndarray]
-    gemini: dict[str, np.ndarray] | None      # None: no Gemini features -> the no-Gemini weights are used
+    gemini: dict[str, np.ndarray] | None      # None: absent or switched off -> the no-Gemini weights are used
     clip_x: np.ndarray                        # [S, n_columns]
     clip_columns: list[str]
     real: np.ndarray                          # [S, L] bool
@@ -44,8 +45,13 @@ def _load_group(root: Path, group: str, names) -> dict[str, np.ndarray]:
     return {n: np.load(root / group / f"{n}.npy", mmap_mode="r") for n in names}
 
 
-def load_bundle(root: str | Path) -> FeatureBundle:
+def load_bundle(root: str | Path, gemini_mode: str = "auto") -> FeatureBundle:
+    """gemini_mode: "on" requires gemini/, "off" ignores it, "auto" uses it if it exists."""
+    if gemini_mode not in GEMINI_MODES:
+        raise ValueError(f"gemini must be one of {GEMINI_MODES}, not {gemini_mode!r}")
     root = Path(root)
+    if gemini_mode == "on" and not (root / "gemini").exists():
+        raise FeatureError(f"Gemini is on, but {root / 'gemini'} does not exist. Add the Gemini features, or switch Gemini off.")
     meta = json.loads((root / "meta.json").read_text(encoding="utf-8"))
     n = len(meta)
     if len({m["signal_id"] for m in meta}) != n:
@@ -56,10 +62,10 @@ def load_bundle(root: str | Path) -> FeatureBundle:
     word = _load_group(root, "word", WORD_ARRAYS)
     heartcodec = _load_group(root, "heartcodec", HEARTCODEC_ARRAYS)
     gemini = None
-    if (root / "gemini").exists():            # all or nothing: a partial Gemini extraction is an error, not a silent fallback
+    if gemini_mode != "off" and (root / "gemini").exists():            # all or nothing: a partial Gemini extraction is an error, not a silent fallback
         gemini = _load_group(root, "gemini", GEMINI_ARRAYS)
         if not np.all(np.asarray(gemini["avail"])):
-            raise FeatureError("gemini/: some signals have no Gemini embedding. Finish the extraction, or remove the gemini/ directory to use the no-Gemini weights.")
+            raise FeatureError("gemini/: some signals have no Gemini embedding. Finish the extraction, or switch Gemini off (--gemini off) to use the no-Gemini weights.")
     clip_x = np.load(root / "clip" / "X.npy", mmap_mode="r")
     clip_columns = (root / "clip" / "columns.txt").read_text(encoding="utf-8").split("\n")
     clip_columns = [c for c in clip_columns if c]

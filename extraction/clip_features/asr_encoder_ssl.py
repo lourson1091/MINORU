@@ -95,7 +95,7 @@ def waveform_encoder(path, layer: int, rate: int, remote_code: bool):
 
 def muq(path):
     model = _muq_class().from_pretrained(path, local_files_only=True, strict=True)
-    model.model.conformer.config._attn_implementation = "eager"         # the attention the package was written for
+    model.model.conformer.config._attn_implementation = "eager"         # MuQ expects eager attention
     model.to(device=DEVICE, dtype=torch.float32).eval().requires_grad_(False)
     block = Block(model.model.conformer.layers[11 - 1])
 

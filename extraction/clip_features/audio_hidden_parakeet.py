@@ -1,4 +1,4 @@
-"""Time-averaged Parakeet-TDT encoder states (block 20, bf16) of the two vocal stems (env: nemo, GPU).
+"""Time-averaged Parakeet-TDT encoder states (block 20, bf16) of the vocals of Audio1 and Audio2 (env: nemo, GPU).
 
 Reads  WORK/inputs.json, WORK/stems/{audio1,audio2}/<id>/vocals
 Writes WORK/clip_features/hidden/parakeet_tdt.npz   vocal1, vocal2: float16 (signals, 2 ears, 1024), inputs.json order

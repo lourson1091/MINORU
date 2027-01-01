@@ -1,4 +1,4 @@
-"""Teacher-forced Whisper-large-v3 pass: how likely are the lyrics given each ear of audio1? (env: main, GPU, bf16)
+"""Teacher-forced Whisper-large-v3 pass: how likely are the lyrics given each ear of Audio1? (env: main, GPU, bf16)
 
 One decoder batch per signal: left ear, right ear and one second of silence, all fed the same lyric tokens.
 Writes WORK/speech/teacher_forced/whisper_large_v3.json:

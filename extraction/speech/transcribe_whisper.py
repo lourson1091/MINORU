@@ -1,6 +1,6 @@
 """Whisper free transcriptions (env: main, GPU). bf16, English, greedy, at most 128 new tokens.
 
-Writes WORK/speech/transcripts/ (format: ``speech.common``). The decode recipes are deliberately not identical: in
+Writes WORK/speech/transcripts/ (format: ``speech.common``). The decode settings differ to match the training features: in
 bf16 the text depends on the batch composition and on the generation config.
   whisper_{tiny,base,small,medium}/{audio1,audio2_vocals}.json   batches of 16 / 12 / 8 / 4 signals, left ears then
       right ears. Ear fields: text, token_texts, token_logprobs, token_confidences, word_confidences.

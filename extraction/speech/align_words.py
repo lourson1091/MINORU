@@ -1,4 +1,4 @@
-"""Time of every lyric word in the vocal stems: DTW over the Whisper-large-v3 cross-attention of the alignment heads,
+"""Time of every lyric word in the vocals: DTW over the Whisper-large-v3 cross-attention of the alignment heads,
 with the lyric tokens forced into the decoder (env: main, GPU, bf16, eager attention). Each stem is aligned on its
 louder ear. Needs the stems only.
 
@@ -7,9 +7,9 @@ Writes under WORK/speech/:
       end_time, duration_seconds, alignment_confidence, alignment_status (ok|low_confidence|failed), failure_reasons}],
       "tokens": [{token_index, token_id, word_index, boundary_time, attention_local_mass}], "qa": {...},
       "audio": {source_sample_rate, source_frames, duration_seconds, selected_ear, left_vocal_rms, right_vocal_rms}}}
-  words_vocal1.csv     audio1 vocal stem, rows in input order: signal_id, word_index, word_text, start_time, end_time,
+  words_vocal1.csv     Audio1 vocals, rows in input order: signal_id, word_index, word_text, start_time, end_time,
       duration, alignment_confidence, alignment_source, alignment_status, alignment_quality_flags
-  words_vocal2.csv.gz  audio2 vocal stem, rows sorted by (signal_id, word_index), floats %.10g: signal_id, word_index,
+  words_vocal2.csv.gz  Audio2 vocals, rows sorted by (signal_id, word_index), floats %.10g: signal_id, word_index,
       start, end, status, object_key, failed
 """
 from __future__ import annotations

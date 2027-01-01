@@ -1,7 +1,7 @@
 """How much the accompaniment masks the vocals during each word (from the separated stems).
 
-Reads WORK/stems/{audio1,audio2}/<signal>/{vocals,instrumental}, the audio1 word alignment and the teacher-forced
-Whisper entropies. In column names a1 / a2 are the stems of audio1 / audio2; both use the audio1 word intervals.
+Reads WORK/stems/{audio1,audio2}/<signal>/{vocals,instrumental}, the Audio1 word alignment and the teacher-forced
+Whisper entropies. In column names a1 / a2 are the stems of Audio1 / Audio2; both use the Audio1 word intervals.
 Words with a failed alignment (or no audio) get zeros and are flagged by the validity columns.
 """
 from __future__ import annotations
@@ -109,7 +109,7 @@ def _stems(work: Work, source: str, signal_id: str) -> tuple[np.ndarray, np.ndar
 
 
 def masking_rows(work: Work, signal: Signal, aligned: list[dict], teacher: list[dict]) -> list[dict]:
-    """``aligned``: word records of the audio1 alignment; ``teacher``: word records of the teacher-forced pass."""
+    """``aligned``: word records of the Audio1 alignment; ``teacher``: word records of the teacher-forced pass."""
     v1, i1, rate = _stems(work, "audio1", signal.signal_id)
     v2, i2, rate2 = _stems(work, "audio2", signal.signal_id)
     if rate != rate2:

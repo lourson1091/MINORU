@@ -1,7 +1,7 @@
-"""Level and spectral statistics of each word interval in audio1, audio2 and their vocal stems, per ear.
+"""Level and spectral statistics of each word interval in Audio1, Audio2 and their vocals, per ear.
 
-Reads the recordings and WORK/stems/. Intervals come from the audio1 alignment. ``pad0`` in the column names means
-that no context is added around the word. vocal1 / vocal2 are the vocal stems of audio1 / audio2.
+Reads the recordings and WORK/stems/. Intervals come from the Audio1 alignment. ``pad0`` in the column names means
+that no context is added around the word. vocal1 / vocal2 are the vocals of Audio1 / Audio2.
 """
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ def _segment(audio: np.ndarray, rate: int, start: float, end: float) -> dict[str
 
 
 def acoustic_rows(work: Work, signal: Signal, aligned: list[dict]) -> list[dict]:
-    """One dict per word of the audio1 alignment (``aligned``)."""
+    """One dict per word of the Audio1 alignment (``aligned``)."""
     paths = {"audio1": signal.audio1, "audio2": signal.audio2,
              "vocal1": work.stem("audio1", signal.signal_id), "vocal2": work.stem("audio2", signal.signal_id)}
     loaded = {}

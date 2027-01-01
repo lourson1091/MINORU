@@ -1,6 +1,6 @@
-"""Signal-quality scores of the CLIP1 baseline for each ear of audio1 (env: main, CPU).
+"""Signal-quality scores of the CLIP1 system Stereo Chorus of Whispers for each ear of Audio1 (env: main, CPU).
 
-STOI, eSTOI and PESQ against the mono mix of audio2, and DNSMOS of audio1, computed with the baseline's own functions.
+STOI, eSTOI and PESQ against the mono mix of Audio2, and DNSMOS of Audio1, computed with the functions of that system.
 
 Writes WORK/word_features/clip1/quality.json:
   {signal_id: {"left" | "right": {stoi, estoi, pesq, dns_sig, dns_bak, dns_ovrl}}}   (null when a metric failed)

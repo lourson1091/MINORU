@@ -1,10 +1,10 @@
-"""ASR of the separated vocals (audio1 stem = "a1sep", audio2 stem = "a2sep") next to the ASR of the mixtures (env: main).
+"""ASR of the separated vocals (Audio1 vocals = "a1sep", Audio2 vocals = "a2sep") next to the ASR of the mixtures (env: main).
 
 Reads  WORK/inputs.json
        WORK/speech/transcripts/{qwen3_asr,parakeet_tdt}/{audio1,audio2,audio1_vocals,audio2_vocals}.json
        WORK/clip_features/hidden/{qwen3_asr,parakeet_tdt}.npz   (audio_hidden_qwen, audio_hidden_parakeet)
 Writes WORK/clip_features/audio_asr_separated.npz   columns sep_a2sep_qwen::, sep_a2sep_parakeet::, sep_a1_a2_delta::,
-       sep_asr_diagnostics::, and mskdiff__ / mskabs__ <model>_<ear>_<statistic> (separated minus mixture audio2)
+       sep_asr_diagnostics::, and mskdiff__ / mskabs__ <model>_<ear>_<statistic> (separated minus mixture Audio2)
 """
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def asr_features(record: dict, reference: str, prefix: str) -> tuple[dict[str, f
 
 
 def vocal_delta(a1: dict, a2: dict, a1_text: dict, a2_text: dict, short: str) -> dict[str, float]:
-    """audio1 vocals minus audio2 vocals, and the agreement of their transcripts."""
+    """Audio1 vocals minus Audio2 vocals, and the agreement of their transcripts."""
     out: dict[str, float] = {}
     for ear in EARS:
         root1, root2 = f"a1sep_{short}__{ear}__", f"a2sep_{short}__{ear}__"
@@ -76,7 +76,7 @@ def vocal_delta(a1: dict, a2: dict, a1_text: dict, a2_text: dict, short: str) ->
 
 
 def hidden_delta(vocal1: np.ndarray, vocal2: np.ndarray, short: str) -> dict[str, float]:
-    """Distances of the pooled encoder states ((2 ears, dim) float32) of the two vocal stems."""
+    """Distances of the pooled encoder states ((2 ears, dim) float32) of the vocals of Audio1 and Audio2."""
     out: dict[str, float] = {}
     for index, ear in enumerate(EARS):
         delta = vocal1[index] - vocal2[index]

@@ -1,4 +1,4 @@
-"""MOSS-Music-8B-Thinking audio encoder (block 32, bf16): word embeddings of Audio1 and the Audio2 vocal stem.
+"""MOSS-Music-8B-Thinking audio encoder (block 32, bf16): word embeddings of Audio1 and the Audio2 vocals.
 
 Reads  WORK/inputs.json, WORK/stems/audio2/<id>/vocals.flac, WORK/speech/words_vocal2.csv.gz
 Writes WORK/word_embeddings/word/{emb,flags}_moss_a1.npy, {emb,flags}_moss_v.npy     D = 1280 (format: word_pooling)

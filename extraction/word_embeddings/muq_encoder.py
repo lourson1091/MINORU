@@ -45,8 +45,8 @@ def main() -> None:
     if words.done():
         return
     model = _muq_class().from_pretrained(snapshot(work, "OpenMuQ/MuQ-large-msd-iter"), local_files_only=True, strict=True)
-    model.model.conformer.config._attn_implementation = "eager"         # the attention the package was written for
-    # requires_grad off is not only a memory matter here: the frames change slightly without it
+    model.model.conformer.config._attn_implementation = "eager"         # MuQ expects eager attention
+    # disabling gradients also affects the output slightly
     model.to(device="cuda", dtype=torch.float32).eval().requires_grad_(False)
     captured = []
 

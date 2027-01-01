@@ -1,6 +1,6 @@
 """Metadata (4) and per-recording Qwen3-ASR / Parakeet statistics (496).
 
-For Audio1 and the Audio2 vocal stem ("vocal"), each model and ear: agreement of the transcript with the lyrics,
+For Audio1 and the Audio2 vocals ("vocal"), each model and ear: agreement of the transcript with the lyrics,
 distributions of the token statistics, agreement between the ears and the number of encoder frames.
 
 Reads   WORK/inputs.json, WORK/speech/transcripts/{qwen3_asr,parakeet_tdt}/{audio1,audio2_vocals}.json

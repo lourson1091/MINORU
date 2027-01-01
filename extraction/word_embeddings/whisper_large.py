@@ -1,4 +1,4 @@
-"""Whisper-large-v3 encoder (block 32, bf16): word embeddings and whole-clip means of Audio1 and the Audio2 vocal stem.
+"""Whisper-large-v3 encoder (block 32, bf16): word embeddings and whole-clip means of Audio1 and the Audio2 vocals.
 
 Reads  WORK/inputs.json, WORK/stems/audio2/<id>/vocals.flac, WORK/speech/words_vocal2.csv.gz
 Writes WORK/word_embeddings/word/{emb,flags}_a1.npy, {emb,flags}_v2.npy          (format: word_pooling)
@@ -64,7 +64,7 @@ def main() -> None:
     signals = work.signals()
     clip = {name: np.full((len(signals), 2, DIM), np.nan, dtype=np.float16) for name in words}
     vocals = [work.stem("audio2", s.signal_id) for s in signals]
-    # Batches are formed in the order of the vocal file's content hash, so that signals sharing a stem encode it once.
+    # Batches are formed in the order of the vocal file's content hash, so that signals sharing the same vocals encode them once.
     keys = [hashlib.sha256(p.read_bytes()).hexdigest() for p in vocals]
     order = sorted(range(len(signals)), key=lambda i: (keys[i], signals[i].signal_id))
 

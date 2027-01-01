@@ -1,8 +1,8 @@
-"""ASR of the unprocessed mixture (audio2) and its difference to the ASR of audio1, scored against the lyrics (env: main).
+"""ASR of the unprocessed mixture (Audio2) and its difference to the ASR of Audio1, scored against the lyrics (env: main).
 
 Reads  WORK/inputs.json
        WORK/speech/transcripts/{qwen3_asr,parakeet_tdt}/{audio1,audio2}.json
-       WORK/speech/transcripts/qwen3_asr_public/audio1.json   (the Qwen text of audio1; its token statistics come from qwen3_asr)
+       WORK/speech/transcripts/qwen3_asr_public/audio1.json   (the Qwen text of Audio1; its token statistics come from qwen3_asr)
 Writes WORK/clip_features/audio_asr_mixture.npz   columns a2_qwen::, a2_parakeet::, a2_agreement::, a1_a2_delta::
 """
 from __future__ import annotations
@@ -142,7 +142,7 @@ def cross_model_agreement(reference: str, qwen: dict, parakeet: dict, prefix: st
 
 
 def delta_features(a1: dict, a2: dict, a1_text: dict, a2_text: dict, short: str) -> dict[str, float]:
-    """audio1 minus audio2."""
+    """Audio1 minus Audio2."""
     prefix = f"a1_minus_a2__{short}"
     out: dict[str, float] = {}
     per_ear = {}

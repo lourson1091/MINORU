@@ -16,7 +16,7 @@ def hidden_path(work: Work, model: str) -> Path:
 
 def pool_stems(work: Work, source: str, encode: Callable[[list[np.ndarray]], list[np.ndarray]], batch: int) -> np.ndarray:
     """(signals, 2, dim) float16. ``encode``: waveforms [signal 1 left, signal 1 right, ...] -> float16 (frames, dim).
-    Identical audio2 stems are encoded once (first occurrence), which also decides who shares a batch."""
+    Identical Audio2 vocals are encoded once (first occurrence), which also decides who shares a batch."""
     index = {s.signal_id: row for row, s in enumerate(work.signals())}
     jobs = units(work, f"{source}_vocals", dedup=source == "audio2")
     out: list = [None] * len(index)

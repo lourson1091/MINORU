@@ -63,7 +63,7 @@ def main() -> None:
             subprocess.run(["git", "clone", url, str(partial)], check=True)
             partial.rename(dest / name)
         subprocess.run(["git", "-C", str(dest / name), "checkout", "--quiet", commit], check=True)
-        (dest / name / "COMMIT.txt").write_text(commit + "\n")          # the extraction code records which commit it ran
+        (dest / name / "COMMIT.txt").write_text(commit + "\n")
     for name, (url, digest) in FILES.items():
         path = dest / name
         if not path.is_file():

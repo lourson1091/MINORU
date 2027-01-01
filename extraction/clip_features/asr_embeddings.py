@@ -1,6 +1,6 @@
 """Raw encoder means as columns (12,800) and the Audio1 / Audio2 distances of the same six encoders (24).
 
-emb_<model>_{audio1,vocal}_l<block>_dim_%04d     vocal = Audio2 vocal stem
+emb_<model>_{audio1,vocal}_l<block>_dim_%04d     vocal = Audio2 vocals
 dist_<model>_audio1_audio2_{cosine,l2,relative_l2,log_norm_ratio}     Audio1 against the Audio2 mixture
 
 Reads   WORK/clip_features/encoder_means/<model>.npz   (asr_encoder_ssl, asr_encoder_qwen, asr_encoder_parakeet)

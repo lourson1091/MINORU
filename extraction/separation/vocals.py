@@ -80,7 +80,7 @@ def main() -> None:
     (models / MODEL).mkdir(exist_ok=True)
     for name, source in ((checkpoint.name, checkpoint), ("config_vocals_mel_band_roformer.yaml", Path(__file__).with_name("mel_band_roformer.yaml"))):
         link = models / MODEL / name
-        link.unlink(missing_ok=True)                        # made again on every run: the code or the checkpoint may have moved
+        link.unlink(missing_ok=True)                        # recreated on every run
         link.symlink_to(source)
     pending = {src: [s for s in work.signals() if not (work.root / "stems" / src / s.signal_id / "quality.json").is_file()] for src in ("audio1", "audio2")}
     if not any(pending.values()):

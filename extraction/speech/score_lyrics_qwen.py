@@ -1,4 +1,4 @@
-"""Teacher-forced Qwen3-ASR pass: how likely are the lyrics given each ear of audio1? (env: qwen3, GPU, bf16)
+"""Teacher-forced Qwen3-ASR pass: how likely are the lyrics given each ear of Audio1? (env: qwen3, GPU, bf16)
 
 One forward pass per signal (two rows: left, right); signals are never batched together.
 Writes WORK/speech/teacher_forced/qwen3_asr.json:
