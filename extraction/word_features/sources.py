@@ -1,6 +1,7 @@
-"""Inputs shared by the word-feature modules: JSON outputs of the speech steps, CSV rounding, the CLIP1 baseline code.
+"""Inputs shared by the word-feature modules: JSON outputs of the speech steps, CSV rounding, the code of the
+CLIP1 system Stereo Chorus of Whispers.
 
-Reads WORK/speech/ (see the speech modules for the formats) and the third-party CLIP1 baseline repository.
+Reads WORK/speech/ (see the speech modules for the formats) and the third-party repository of that system.
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ def csv_round_trip(frame: pd.DataFrame, float_format: str | None = None) -> pd.D
 
 
 def use_clip1_code(work: Work) -> Path:
-    """Make the CLIP1 baseline ("Stereo-Chorus-of-Whispers") and its extra packages importable; returns the repo."""
+    """Make the CLIP1 system Stereo Chorus of Whispers and its extra packages importable; returns the repo."""
     repo = work.third_party("dnsmos_onnx").parent
     for path in (str(repo), str(work.third_party("clip1_deps"))):
         if path not in sys.path:

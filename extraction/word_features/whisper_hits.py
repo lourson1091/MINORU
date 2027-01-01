@@ -1,8 +1,8 @@
-"""Which words Whisper-large-v3 recognised in audio1, and its scores for the whole sentence.
+"""Which words Whisper-large-v3 recognised in Audio1, and its scores for the whole sentence.
 
 Reads WORK/speech/transcripts/whisper_large_v3_batch4/audio1.json.
 Two different text normalisations are used: the sentence scores have their own (below), the word hits use the
-CLIP1 baseline's scorer on the transcript and compare with the unnormalised lyric words.
+scorer of the CLIP1 system Stereo Chorus of Whispers on the transcript and compare with the unnormalised lyric words.
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """Helpers shared by the speech-model steps.
 
-Inputs of every step, per signal (``SOURCES``): the two recordings (``audio1``, ``audio2``) and their vocal stems
+Inputs of every step, per signal (``SOURCES``): the two recordings (``audio1``, ``audio2``) and their vocals
 (``audio1_vocals``, ``audio2_vocals``). Each ear is processed on its own; there is no downmix.
 
 Transcriptions: WORK/speech/transcripts/<model>/<source>.json

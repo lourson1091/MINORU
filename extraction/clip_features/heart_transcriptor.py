@@ -1,7 +1,7 @@
 """HeartTranscriptor-oss (a Whisper fine-tuned on lyrics): free transcription and teacher-forced scores of the lyrics.
 
 Reads   WORK/inputs.json, the Audio1 recordings and WORK/stems/audio2/<id>/vocals.flac
-Writes  WORK/clip_features/heart_transcriptor/transcripts.json   {signal_id: [left, right]} of the Audio2 vocal stem
+Writes  WORK/clip_features/heart_transcriptor/transcripts.json   {signal_id: [left, right]} of the Audio2 vocals
             ear = {text, n_tokens, hit_max, mean_lp, min_lp, mean_ent, eot_lp}   (scores of the model's own transcript)
         WORK/clip_features/heart_transcriptor/lyrics.json
             {signal_id: {text, offsets: [[first, last character] per token], vocal: {lp, ent}, audio1: {lp, ent}}}

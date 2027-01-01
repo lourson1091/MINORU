@@ -1,6 +1,7 @@
-"""Word probabilities of the CLIP1 baseline: what 12 Whisper models hear in each ear of audio1 (env: main, GPU, fp32).
+"""Word probabilities of the CLIP1 system Stereo Chorus of Whispers: what 12 Whisper models hear in each ear of Audio1
+(env: main, GPU, fp32).
 
-The baseline's own ``predict_word_probs`` is used: free transcription, then the probability of each decoded token
+The ``predict_word_probs`` function of that system is used: free transcription, then the probability of each decoded token
 averaged per word. One ear per call.
 
 Writes WORK/word_features/clip1/whisper/<model>.json: {signal_id: {"left" | "right": {word: probability}}}

@@ -1,4 +1,4 @@
-"""Word features from the CLIP1 baseline scores: probabilities per word and quality per signal.
+"""Word features from the scores of the CLIP1 system Stereo Chorus of Whispers: probabilities per word and quality per signal.
 
 Reads WORK/word_features/clip1/ (written by ``clip1_word_probs`` and ``clip1_quality``).
 """
@@ -22,7 +22,7 @@ def clip1_table(work: Work, signals: list[Signal]) -> pd.DataFrame:
     raw = []
     for signal in signals:
         for word in signal.words:
-            # the baseline drops "*" and "," from the lyrics and looks the lower-cased word up
+            # that system drops "*" and "," from the lyrics and looks the lower-cased word up
             key = word.replace("*", "").replace(",", "").replace("’", "'").lower()
             row = {}
             for ear in EARS:

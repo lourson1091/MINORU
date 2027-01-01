@@ -1,6 +1,6 @@
 """Vocal-to-accompaniment ratio (VAR) and vocal activity of the separated stems, and the lyric rate (env: main).
 
-a1 / a2 = stems of audio1 / audio2. VAR is the level of the vocal stem over the accompaniment stem, frame by frame.
+a1 / a2 = stems of Audio1 / Audio2. VAR is the level of the vocals over the accompaniment, frame by frame.
 
 Reads  WORK/inputs.json, WORK/stems/{audio1,audio2}/<id>/{vocals,instrumental}
        the CMU pronouncing dictionary (see word_features/lyrics.py)
@@ -190,7 +190,7 @@ def features(work: Work, signal: Signal, dictionary: dict[str, int]) -> dict[str
         vocals, rate = read_stereo(work.stem(source, signal.signal_id))
         instrumental, _ = read_stereo(work.stem(source, signal.signal_id, "instrumental"), rate)
         result[short] = stem_features(vocals, instrumental, rate)
-        seconds = min(len(vocals), len(instrumental)) / rate         # the rate features use the length of audio2
+        seconds = min(len(vocals), len(instrumental)) / rate         # the rate features use the length of Audio2
     (a1, var1, active1), (a2, var2, active2) = result["a1"], result["a2"]
     out = {f"a1_{k}": v for k, v in a1.items()} | {f"a2_{k}": v for k, v in a2.items()}
     out.update({f"a1_minus_a2__{k}": a1[k] - a2[k] for k in a1})

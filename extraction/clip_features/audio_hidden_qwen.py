@@ -1,4 +1,4 @@
-"""Time-averaged Qwen3-ASR audio-tower states (block 23, bf16) of the two vocal stems (env: qwen3, GPU).
+"""Time-averaged Qwen3-ASR audio-tower states (block 23, bf16) of the vocals of Audio1 and Audio2 (env: qwen3, GPU).
 
 Reads  WORK/inputs.json, WORK/stems/{audio1,audio2}/<id>/vocals
 Writes WORK/clip_features/hidden/qwen3_asr.npz   vocal1, vocal2: float16 (signals, 2 ears, 1024), inputs.json order

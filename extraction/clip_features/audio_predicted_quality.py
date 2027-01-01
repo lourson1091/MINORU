@@ -1,6 +1,6 @@
 """Quality predicted without a reference: DNSMOS (CPU), UTMOS and NISQA (GPU), for each ear (env: main).
 
-a1 = audio1, a2 = audio2, vocal_a2 = the audio2 vocal stem.
+a1 = Audio1, a2 = Audio2, vocal_a2 = the Audio2 vocals.
 
 Reads  WORK/inputs.json, WORK/stems/audio2/<id>/vocals.flac and the third-party models of paths.json
        (dnsmos_onnx, quality_runtime = onnxruntime, speechmos, utmos_weight, nisqa)

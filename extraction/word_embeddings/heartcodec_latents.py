@@ -1,8 +1,8 @@
-"""HeartCodec: per-clip statistics of the quantized latent (RVQ) of Audio1, the Audio2 vocal stem and Audio2.
+"""HeartCodec: per-clip statistics of the quantized latent (RVQ) of Audio1, the Audio2 vocals and Audio2.
 
 Reads  WORK/inputs.json, WORK/stems/audio2/<id>/vocals.flac
 Writes WORK/word_embeddings/heartcodec/   one row per signal, in the order of inputs.json
-         audio1.npy, vocal.npy           float32 (signals, 2 ears, 512)  mean latent over time (vocal = Audio2 vocal stem)
+         audio1.npy, vocal.npy           float32 (signals, 2 ears, 512)  mean latent over time (vocal = Audio2 vocals)
          audio1_std.npy, vocal_std.npy   float32 (signals, 2 ears, 512)  standard deviation over time
          avail.npy                       bool (signals, 4)               audio1, audio1_std, vocal, vocal_std
          sc.npy                          float32 (signals, 57)           code statistics (names: scalar_names())
@@ -32,7 +32,7 @@ QUANTIZER_REPO = "HeartMuLa/HeartCodec-oss-20260123"
 QUANTIZER_REVISION = "f889dab0532cfa4bf459f2a3367eb6d346b8eeda"
 QUANTIZER_SHARD = "model-00001-of-00002.safetensors"
 QUANTIZER_PREFIX = "flow_matching.vq_embed."
-SOURCES = ("a1", "v", "a2")     # Audio1, Audio2 vocal stem, Audio2
+SOURCES = ("a1", "v", "a2")     # Audio1, Audio2 vocals, Audio2
 PAIRS = (("a1", "v"), ("a1", "a2"))
 
 

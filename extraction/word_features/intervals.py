@@ -1,7 +1,7 @@
-"""Word-timing features from the two alignments of the lyrics (on the vocal stem of audio1 and of audio2).
+"""Word-timing features from the two alignments of the lyrics (on the vocals of Audio1 and of Audio2).
 
-Reads WORK/speech/alignment/{audio1_vocals,audio2_vocals}.json. The audio1 alignment defines the word intervals of the
-acoustic and masking features; the audio2 one is compared with it.
+Reads WORK/speech/alignment/{audio1_vocals,audio2_vocals}.json. The Audio1 alignment defines the word intervals of the
+acoustic and masking features; the Audio2 one is compared with it.
 """
 from __future__ import annotations
 

@@ -40,7 +40,7 @@ DIR/
 
 `a1`, `v`, `t`: (N, 768), embeddings of Audio1, vocals and lyrics. `avail`: (N, 3). `sc`, `sc_avail`: (N, 4), cosine features.
 
-The directory is all or nothing: if it exists, every signal must have embeddings. If it does not exist, the weights trained without Gemini are used.
+The directory is all or nothing: if it exists, every signal must have embeddings. If it does not exist, or with `--gemini off`, the weights trained without Gemini are used.
 
 ## clip/
 

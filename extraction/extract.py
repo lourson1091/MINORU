@@ -1,12 +1,15 @@
 #!/usr/bin/env python
-"""Audio + lyrics -> MINORU feature bundle (without Gemini features).
+"""Audio + lyrics -> MINORU feature bundle.
 
-    python extraction/extract.py --metadata META.json --signals DIR --unprocessed DIR --work WORK --paths paths.json
+    python extraction/extract.py --metadata META.json --signals DIR --unprocessed DIR --work WORK --paths paths.json [--gemini on]
     python -m minoru.predict --features WORK/bundle --weights weights --out scores.csv --device cuda
 
 META.json: list of {"signal", "prompt", "hearing_loss" ("No Loss" / "Mild" / "Moderate")}. DIR/<signal>.flac = hearing-loss simulated signal,
 UNPROCESSED/<signal>_unproc.flac = unprocessed signal (the CLIP2 naming). Every step runs in its own environment; finished outputs are skipped, so
 the same command resumes an interrupted run. Use a new --work directory for different inputs.
+
+--gemini on adds the Gemini Embedding 2 features of the submitted system and needs GEMINI_API_KEY.
+It can be added to a finished run with the same --work.
 """
 from __future__ import annotations
 
@@ -20,9 +23,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from pipeline import STEPS  # noqa: E402
+from pipeline import GEMINI_STEP, STEPS, steps  # noqa: E402
 from shared.workdir import SEVERITIES, pretrained  # noqa: E402
 
+GEMINI_KEY = "GEMINI_API_KEY"
 CMUDICT = "/usr/share/pocketsphinx/model/en-us/cmudict-en-us.dict"
 
 
@@ -64,8 +68,10 @@ def prepare(a: argparse.Namespace) -> dict:
     return paths
 
 
-def environment(paths: dict, work: Path, venv: str) -> dict[str, str]:
+def environment(paths: dict, work: Path, venv: str, gemini: bool = False) -> dict[str, str]:
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONHOME")}
+    if not gemini:                                          # only the Gemini step sees the key
+        env.pop(GEMINI_KEY, None)
     pythonpath = [str(HERE)]
     if venv == "ssl":                                       # the MuQ environment holds only muq itself; everything else comes from the main one
         main = Path(paths["venvs"]["main"])
@@ -84,17 +90,21 @@ def main() -> int:
     ap.add_argument("--unprocessed", type=Path, required=True)
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--paths", type=Path, required=True, help="see scripts/fetch_third_party.py")
+    ap.add_argument("--gemini", choices=("on", "off"), default="off", help="on: also compute the Gemini features (default: off)")
     a = ap.parse_args()
     a.work = a.work.resolve()
+    todo = steps(a.gemini == "on")
+    if a.gemini == "on" and not os.environ.get(GEMINI_KEY, "").strip():
+        raise SystemExit(f"--gemini on needs the environment variable {GEMINI_KEY}")
     paths = prepare(a)
-    for number, (module, venv) in enumerate(STEPS, 1):
+    for number, (module, venv) in enumerate(todo, 1):
         start = time.time()
-        print(f"[{number}/{len(STEPS)}] {module} ({venv})", flush=True)
+        print(f"[{number}/{len(todo)}] {module} ({venv})", flush=True)
         command = [str(Path(paths["venvs"][venv]) / "bin/python"), "-u", "-m", module, "--work", str(a.work)]
-        if subprocess.run(command, env=environment(paths, a.work, venv), cwd=HERE).returncode:
+        if subprocess.run(command, env=environment(paths, a.work, venv, module == GEMINI_STEP[0]), cwd=HERE).returncode:
             print(f"{module} failed; fix the cause and run the same command again", file=sys.stderr)
             return 1
-        print(f"[{number}/{len(STEPS)}] {module} done in {time.time() - start:.0f}s", flush=True)
+        print(f"[{number}/{len(todo)}] {module} done in {time.time() - start:.0f}s", flush=True)
     return 0
 
 

@@ -3,7 +3,7 @@
 dual__*      (116) Whisper-large-v3 and Qwen3-ASR transcripts of Audio1 scored against the lyrics, their agreement and difference
 conf__*       (68) confidence statistics of Whisper-large-v3 on Audio1
 raw_dual__*   (24) Qwen3-ASR against Parakeet on Audio1
-a2sep_dual__* (24) the same on the Audio2 vocal stem
+a2sep_dual__* (24) the same on the Audio2 vocals
 
 Reads   WORK/inputs.json and WORK/speech/transcripts/<model>/<source>.json of
         whisper_large_v3_batch4_unsuppressed, qwen3_asr_public, whisper_large_v3, parakeet_tdt (audio1) and

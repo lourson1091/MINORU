@@ -1,6 +1,6 @@
 """Lyric / transcript comparison used by the word features (no files are read or written).
 
-Three normalisations and two edit alignments coexist on purpose: the models were trained on features made this way.
+Three normalisations and two edit alignments are used to match the training features.
 """
 from __future__ import annotations
 

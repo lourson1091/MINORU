@@ -1,6 +1,6 @@
 """Shared by the word-embedding modules: word intervals, encoder-frame windows, mean pooling and the output arrays.
 
-Reads  WORK/speech/words_vocal2.csv.gz   word intervals on the Audio2 vocal stem (signal_id, word_index, start, end, failed)
+Reads  WORK/speech/words_vocal2.csv.gz   word intervals on the Audio2 vocals (signal_id, word_index, start, end, failed)
 Writes WORK/word_embeddings/word/emb_<name>.npy    float16 (signals, max words, 2 ears, D); NaN for padding and for words without frames
        WORK/word_embeddings/word/flags_<name>.npy  float32 (signals, max words, 2): [word was pooled (0/1), pooled frames / 10]; 0 for padding
 Signals are in the order of inputs.json, the second axis is the word index, max words = longest prompt of inputs.json.

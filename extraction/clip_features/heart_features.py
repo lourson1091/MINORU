@@ -1,7 +1,7 @@
 """Features of the HeartTranscriptor outputs: scores of the lyrics (54) and of the free transcription (94).
 
-ht_tf__*          teacher-forced lyrics; v = Audio2 vocal stem, a1 = Audio1; sentence values, then word values summarised
-ht_dec_vocal__*   transcript of the Audio2 vocal stem against the lyrics and against the Whisper-large-v3 transcript
+ht_tf__*          teacher-forced lyrics; v = Audio2 vocals, a1 = Audio1; sentence values, then word values summarised
+ht_dec_vocal__*   transcript of the Audio2 vocals against the lyrics and against the Whisper-large-v3 transcript
 
 Reads   WORK/clip_features/heart_transcriptor/{lyrics,transcripts}.json
         WORK/speech/transcripts/whisper_large_v3/audio2_vocals.json

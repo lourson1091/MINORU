@@ -55,7 +55,7 @@ def sentence_scores(weights: str | Path, words: np.ndarray, real: np.ndarray, se
         with np.load(path, allow_pickle=False) as z:
             heads.append({k: z[k] for k in z.files})
     if not heads:
-        raise FileNotFoundError(f"no Beta-Binomial head under {weights}")
+        raise FileNotFoundError(f"no Beta-Binomial Modeling weights under {weights}")
     cols = [FEATURES.index(str(c)) for c in heads[0]["features"]]
     per_fold = []
     for P in words:

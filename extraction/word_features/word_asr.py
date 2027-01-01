@@ -1,10 +1,10 @@
 """Per-word features from the speech recognisers.
 
-Teacher-forced Whisper scores of the lyrics (audio1), and what Qwen3-ASR and Parakeet recognised in audio1, audio2
-and their vocal stems, with the agreement between recognisers and the differences between recordings.
+Teacher-forced Whisper scores of the lyrics (Audio1), and what Qwen3-ASR and Parakeet recognised in Audio1, Audio2
+and their vocals, with the agreement between recognisers and the differences between recordings.
 
 Reads WORK/speech/teacher_forced/whisper_large_v3.json and WORK/speech/transcripts/{qwen3_asr,parakeet_tdt}/.
-In column names vocal1 / vocal2 are the vocal stems of audio1 / audio2.
+In column names vocal1 / vocal2 are the vocals of Audio1 / Audio2.
 """
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def _recognition(rows: list[dict], reference: list[str], ear: dict, prefix: str)
 
 
 def _agreement(row: dict) -> None:
-    """Qwen against Parakeet (and, on audio1, against Whisper) and differences between recordings."""
+    """Qwen against Parakeet (and, on Audio1, against Whisper) and differences between recordings."""
     for source in SOURCES:
         for ear in EARS:
             prefixes = [f"gen_{model}_{source}_{ear}" for model in MODELS]

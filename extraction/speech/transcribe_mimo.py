@@ -5,6 +5,10 @@ token_texts, token_logprobs, token_confidences, token_entropy_nats, token_entrop
 entropy of the softmax over all text logits), word_confidences (always null).
 
 The model code is the official repository (paths.json ``mimo_repo``), used unmodified through the wrappers below.
+
+``Official.__init__`` is adapted from ``MimoAudio.__init__`` in src/mimo_audio/mimo_audio.py of MiMo-V2.5-ASR,
+Copyright 2025 Xiaomi Corporation, licensed under the Apache License 2.0 (licenses/MiMo-V2.5-ASR.txt).
+Changes: loads local files without accelerate / device_map, decodes greedily, records token scores, prints nothing.
 """
 from __future__ import annotations
 
