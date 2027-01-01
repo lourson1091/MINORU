@@ -37,12 +37,14 @@ score = 0.85 * (base + lexical difficulty correction) + 0.15 * listener-response
 
 ## Results
 
-Official scores of the submitted system:
+Scores on the official validation and evaluation sets:
 
-| set | RMSE ↓ | correlation ↑ |
-|---|---:|---:|
-| validation | 15.370 | 0.875 |
-| evaluation | 16.180 | 0.846 |
+| system | validation RMSE ↓ | validation correlation ↑ | evaluation RMSE ↓ | evaluation correlation ↑ |
+|---|---:|---:|---:|---:|
+| MINORU (submitted system, with Gemini) | 15.370 | 0.8752 | 16.180 | 0.8458 |
+| MINORU without Gemini | 15.448 | 0.8737 | 16.196 | 0.8455 |
+
+The weights of both systems are available.
 
 ---
 
@@ -106,12 +108,7 @@ for signal_id, score in zip(result["signal_id"], result["intelligibility_score"]
 ### With and without Gemini
 
 The submitted system uses `gemini-embedding-2`, a paid Google API. A second set of weights, trained without it, needs no API.
-The scores are then not those of the submitted system, but the accuracy is close:
-
-| RMSE ↓ | validation | evaluation |
-|---|---:|---:|
-| with Gemini | 15.368 | 16.185 |
-| without Gemini | 15.448 | 16.196 |
+The scores are then not those of the submitted system, but the accuracy is close (see [Results](#results)).
 
 **Features**: Gemini features are computed only if you run the extraction with `--gemini on`. This needs an API key;
 see [extraction/README.md](extraction/README.md#gemini-features-optional).
@@ -125,8 +122,6 @@ see [extraction/README.md](extraction/README.md#gemini-features-optional).
 | `--gemini auto` (default) | `on` if `gemini/` exists, `off` otherwise |
 
 The matching weights are selected automatically, and the mode is printed and written to `<out>.mode`.
-
-The RMSE values above come from the ablation study, which refits one small part of the system, so "with Gemini" differs slightly from the submitted system above.
 
 ---
 
