@@ -46,6 +46,8 @@ Scores on the official validation and evaluation sets:
 
 The weights of both systems are available.
 
+Model, training and inference settings: [Hyperparameters and Experimental Settings](docs/HYPERPARAMETERS.md).
+
 ---
 
 ## Install
